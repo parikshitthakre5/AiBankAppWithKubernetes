@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: mysql-pv
+  
+  labels:
+    app: mysql 
+
+spec:
+  capacity:
+    storage: 5Gi
+  volumeMode: Filesystem
+  accessModes:
+    - ReadWriteOnce
+  
+  storageClassName: manual
+  hostPath: 
+    path: /mnt/data/mysql    #Path of cureent application that is running on worker node 2 checked via describe command  
+
+---
+
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: ollama-pv
+ 
+  labels:
+    app: ollama
+
+spec:
+  capacity:
+    storage: 5Gi
+  volumeMode: Filesystem
+  accessModes:
+    - ReadWriteOnce
+
+  storageClassName: manual
+  hostPath:
+    path: /mnt/data/ollama  
